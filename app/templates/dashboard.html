@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <h2>TaskFlow<span>.</span></h2>
+
+            <nav>
+                <a href="/dashboard" class="active">Dashboard</a>
+            </nav>
+
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>My Dashboard</h1>
+                    <p>Manage your tasks and stay productive.</p>
+                </div>
+                <span class="user-label">My Workspace</span>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+            </section>
+
+            <section class="task-section">
+
+                <div class="section-header">
+                    <h2>My Tasks</h2>
+                    <button id="showTaskFormBtn">+ Add Task</button>
+                </div>
+
+                <form id="taskForm" class="task-form hidden">
+                    <h3 id="formHeading">Create New Task</h3>
+
+                    <input type="hidden" id="taskId">
+
+                    <label>Task Title</label>
+                    <input type="text" id="taskTitle"
+                           placeholder="Enter task title" required>
+
+                    <label>Description</label>
+                    <textarea id="taskDescription"
+                              placeholder="Enter description"></textarea>
+
+                    <div class="form-row">
+                        <div>
+                            <label>Priority</label>
+                            <select id="taskPriority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Status</label>
+                            <select id="taskStatus">
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="saveTaskBtn">Save Task</button>
+                    <button type="button" id="cancelTaskBtn">Cancel</button>
+
+                    <p id="taskMessage" class="message"></p>
+                </form>
+
+                <div class="filter-bar">
+                    <input type="text" id="searchInput"
+                           placeholder="Search tasks...">
+
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <select id="priorityFilter">
+                        <option value="">All Priorities</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div id="taskList" class="task-list">
+                    Loading tasks...
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
